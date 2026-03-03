@@ -3,6 +3,13 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --bg-lg: #fffacd;
+  --transsi: 0.3s ease-in-out;
+}
+
+@theme {
+  --primary: #fffacd;
+  --secondary: #5f4a8b;
 }
 
 @theme inline {
@@ -23,4 +30,23 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+input[type="checkbox"] {
+  appearance: none;
+  margin: 0;
+  border-radius: 100%;
+  margin-left: 0.5rem;
+  display: grid;
+  place-content: center;
+}
+
+input[type="checkbox"]::before {
+  content: url("data:image/svg+xml,%3Csvg width='12' height='10' viewBox='0 0 12 10' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10.6208 0.258764C10.6952 0.176836 10.7841 0.111751 10.8821 0.0673184C10.9802 0.0228862 11.0855 0 11.1919 0C11.2982 0 11.4035 0.0228862 11.5016 0.0673184C11.5996 0.111751 11.6885 0.176836 11.763 0.258764C12.075 0.598788 12.0793 1.14824 11.7739 1.49414L5.32319 9.71825C5.24995 9.80499 5.16108 9.8747 5.062 9.92312C4.96292 9.97154 4.85572 9.99765 4.74697 9.99985C4.63821 10.0021 4.53018 9.9803 4.42949 9.93593C4.3288 9.89156 4.23756 9.82549 4.16135 9.74178L0.236178 5.45207C0.084797 5.28557 0 5.06168 0 4.8285C0 4.59531 0.084797 4.37142 0.236178 4.20492C0.31063 4.123 0.399489 4.05791 0.497552 4.01348C0.595616 3.96905 0.700914 3.94616 0.80728 3.94616C0.913647 3.94616 1.01894 3.96905 1.11701 4.01348C1.21507 4.05791 1.30393 4.123 1.37838 4.20492L4.70791 7.844L10.5989 0.284648L10.6208 0.258764Z' fill='black'/%3E%3C/svg%3E%0A");
+  transform: scale(0);
+  transition: var(--transsi);
+}
+
+input[type="checkbox"]:checked::before {
+  transform: scale(1);
 }
